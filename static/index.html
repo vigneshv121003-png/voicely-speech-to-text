@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>Speech to Text</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Speech to Text home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>voicely<span class="brand-dot">.</span></span>
+        </a>
+        <span class="local-badge"><span></span> Private workspace</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">MULTILINGUAL VOICE NOTES</p>
+        <h1>Your words, <span>in writing.</span></h1>
+        <p class="subhead">Speak naturally in Hindi, English, or a mix of both. Your transcripts stay in your workspace.</p>
+      </section>
+
+      <section class="recorder card" aria-labelledby="recorder-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LIVE TRANSCRIPTION</p>
+            <h2 id="recorder-title">Record a new note</h2>
+          </div>
+          <span id="recording-status" class="status"><span class="status-dot"></span> Ready</span>
+        </div>
+        <div class="recording-row">
+          <button id="record-button" class="record-button" type="button" aria-label="Start recording">
+            <span class="mic-icon" aria-hidden="true">●</span>
+          </button>
+          <div>
+            <strong id="record-label">Click to start speaking</strong>
+            <p id="record-hint">Transcription updates as you speak. Allow microphone access when prompted.</p>
+          </div>
+        </div>
+        <div id="live-transcript" class="live-transcript" aria-live="polite">
+          <span class="placeholder">Your live transcript will appear here…</span>
+        </div>
+        <div class="save-row">
+          <span id="language-label" class="language-label">Language: auto-detect</span>
+          <button id="save-button" class="button button-primary" type="button" disabled>Save transcription</button>
+        </div>
+        <p class="privacy-note">Audio is processed by the self-hosted Whisper model and is not retained after transcription.</p>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">YOUR LIBRARY</p>
+            <h2 id="history-title">Transcription history <span id="history-count" class="count">0</span></h2>
+          </div>
+          <button id="refresh-button" class="button button-quiet" type="button">Refresh</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="empty-state card">Loading your saved transcriptions…</div>
+        </div>
+      </section>
+      <footer>Built with open-source faster-whisper · Audio stays on your server</footer>
+    </main>
+    <script src="/static/app.js?v=2" defer></script>
+  </body>
+</html>
